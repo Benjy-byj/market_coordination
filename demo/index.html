@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Market Lease Multi-Arm Demo</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="topbar" aria-label="Simulation controls">
+        <div class="brand">
+          <span class="mark"></span>
+          <div>
+            <h1>Market Lease Multi-Arm</h1>
+            <p>Reach-and-dwell scheduling sandbox</p>
+          </div>
+        </div>
+
+        <div class="controls">
+          <label>
+            Mode
+            <select id="strategy">
+              <option value="market" selected>Market</option>
+              <option value="greedy">Greedy</option>
+              <option value="lease-only">Lease only</option>
+              <option value="price-only">Price only</option>
+            </select>
+          </label>
+          <label>
+            Seed
+            <input id="seed" type="number" min="1" max="99999" value="7" />
+          </label>
+          <label>
+            Arms
+            <input id="arms" type="number" min="2" max="8" value="5" />
+          </label>
+          <label>
+            Tasks
+            <input id="tasks" type="number" min="8" max="80" value="34" />
+          </label>
+          <label>
+            Speed
+            <input id="speed" type="range" min="1" max="24" value="7" />
+          </label>
+          <label class="toggle">
+            <input id="heatmap" type="checkbox" checked />
+            <span>Heat</span>
+          </label>
+          <button id="play" type="button">Pause</button>
+          <button id="step" type="button">Step</button>
+          <button id="reset" type="button">Reset</button>
+          <button id="ab" type="button">A/B</button>
+        </div>
+      </section>
+
+      <section class="workbench">
+        <div class="stage">
+          <canvas id="canvas" width="1000" height="660" aria-label="Multi-arm simulation"></canvas>
+        </div>
+        <aside class="side" aria-label="Metrics">
+          <div class="metric-grid" id="metrics"></div>
+          <div class="panel">
+            <h2>Last Auction</h2>
+            <div id="auction" class="auction-list"></div>
+          </div>
+          <div class="panel">
+            <h2>A/B Batch</h2>
+            <div id="abResult" class="ab-result"></div>
+          </div>
+        </aside>
+      </section>
+    </main>
+
+    <script src="../market_sim_core.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>
